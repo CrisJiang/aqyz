@@ -4,16 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
   <meta name="theme-color" content="#163c36">
-  <meta name="description" content="安庆第一中学龙门校区 2009 级二班校园漫游，走进楠楼、柏楼，回到龙门口街。">
+  <meta name="description" content="安庆第一中学龙门校区三维导览。沿龙门口街走进老校门，探访楠楼、柏楼和田径场，重温 2009 至 2012 年的校园生活。">
   <title>重回龙门 · 安庆第一中学</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%231c493e' width='40' height='40' rx='9'/%3E%3Cpath stroke='%23f6e7ba' stroke-width='2' fill='none' d='M6 32V9H34V32 M12 32V23A8 8 0 0 1 28 23V32 M3 6H37'/%3E%3C/svg%3E">
   <style>
     html,body{margin:0;background:#142f2b;width:100%;height:100%;overflow:hidden}
     #scene{width:100%;height:100%;display:block;touch-action:none}
-    #opening{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 38%,#265d50,#103931 66%,#0c2d29);color:#fff1d6;display:grid;grid-template-columns:min(76vw,342px);justify-content:center;align-content:center;text-align:center;font:13px 'Microsoft YaHei',sans-serif;transition:opacity .35s}
-    #opening svg{width:100%;color:#e0bf85;margin-bottom:24px}
-    #opening strong{font:clamp(32px,9vw,46px) KaiTi,STKaiti,serif;letter-spacing:.18em;padding-left:.18em}
-    #opening small{margin:12px 0 44px;letter-spacing:.21em;color:#e9ddc2}
+    #opening{--revealed:12%;position:fixed;inset:0;z-index:9999;overflow:hidden;isolation:isolate;background:#173d39;color:#fff5df;display:grid;grid-template-columns:min(82vw,392px);justify-content:center;align-content:end;padding-bottom:max(8vh,env(safe-area-inset-bottom));text-align:center;font:13px 'Microsoft YaHei',sans-serif;transition:opacity .65s}
+    #opening picture,#opening:before,#opening:after{position:absolute;inset:0;z-index:-1;pointer-events:none}
+    #opening picture{z-index:-3;animation:dawn 1.6s ease-out both}
+    #opening img{width:100%;height:100%;object-fit:cover;object-position:center;transition:filter .8s,transform 1s;transform:scale(var(--zoom,1.06));filter:blur(var(--haze,2.4px)) saturate(var(--color,.8));animation:focus-campus 2.6s ease-out}
+    #opening:before{content:'';z-index:-2;bottom:-60%;background:linear-gradient(transparent,#163f3b6e 36%,#103631 70%);transform:translateY(var(--revealed));transition:transform 1s ease-out}
+    #opening:after{content:'';background:linear-gradient(transparent 30%,#062b294d 53%,#052925de 90%,#082723)}
+    #opening svg{width:110px;justify-self:center;color:#f4d6a1;margin-bottom:12px}
+    #opening strong{font:clamp(34px,8vw,48px) KaiTi,STKaiti,serif;letter-spacing:.18em;padding-left:.18em;text-shadow:0 2px 12px #123631}
+    #opening small{margin:10px 0 28px;letter-spacing:.21em;color:#f8ead3}
+    @keyframes dawn{from{opacity:.18}to{opacity:1}}
+    @keyframes focus-campus{from{filter:blur(9px) saturate(.34);transform:scale(1.1)}}
+    @media(max-height:510px){#opening svg{display:none}#opening small{margin:5px 0 14px}#opening:after{background:linear-gradient(transparent,#082723 96%)}}
     #opening .track{height:3px;background:#ffffff26;overflow:hidden;border-radius:3px}
     #opening i{display:block;height:100%;background:#e8c78d;transition:width .23s;position:relative}
     #opening i:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff6d5,transparent);animation:shine 1.6s infinite}
@@ -21,16 +29,20 @@
     #opening button{justify-self:center;margin-top:22px;border:1px solid #ddc698;border-radius:24px;background:transparent;color:inherit;padding:9px 24px;cursor:pointer}
     #opening [hidden]{display:none}
     @keyframes shine{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
-    @media(prefers-reduced-motion:reduce){#opening i:after{animation:none}}
+    @media(prefers-reduced-motion:reduce){#opening,#opening picture,#opening img,#opening:before,#opening i,#opening i:after{animation:none;transition:none}#opening img{transform:none;filter:none}}
   </style>
-  <script type="module" crossorigin src="./index-DAi32VQO.js"></script>
-  <link rel="modulepreload" crossorigin href="./three-CIoe1pH1.js">
-  <link rel="stylesheet" crossorigin href="./style-XNLM_tFt.css">
+  <script type="module" crossorigin src="./index-BX9v6-Gn.js"></script>
+  <link rel="modulepreload" crossorigin href="./three-BniQ-F_V.js">
+  <link rel="stylesheet" crossorigin href="./style-Dvk3Iz4H.css">
 </head>
 <body>
   <canvas id="scene" aria-label="安庆一中龙门校区三维场景" tabindex="0"></canvas>
   <div id="ui"></div>
   <div id="opening" role="status">
+    <picture aria-hidden="true">
+      <source media="(max-aspect-ratio: 19/20)" srcset="./opening-tall-YANmEDoz.webp">
+      <img src="./opening-wide-CMExe8YA.webp" alt="" fetchpriority="high">
+    </picture>
     <svg viewBox="0 0 340 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
       <circle cx="218" cy="29" r="21" fill="currentColor" opacity=".22" stroke="none"/>
       <path d="M56 31q6 0 9 5 3-7 11-8m-2 14q4 0 6 3 2-4 7-5M257 20q5 0 8 4 3-6 10-6"/>
@@ -39,7 +51,7 @@
       <path d="M105 44h130M146 91V70a24 24 0 0 1 48 0v21M109 71h27m68 0h27M150 76h40m-20 0v15"/>
     </svg>
     <strong>重回龙门</strong>
-    <small>安庆第一中学 · 2009 级二班</small>
+    <small>安庆第一中学 · 龙门校区</small>
     <div class="track"><i style="width:12%"></i></div>
     <footer><span>正在加载三维场景</span><span>01 / 04</span></footer>
     <button hidden onclick="location.reload()">重新加载</button>
